@@ -15,97 +15,145 @@ st.set_page_config(
     initial_sidebar_state="collapsed"
 )
 
-# 2. Custom CSS: Background Mesh Gradient & Glassmorphism Cards
+# 2. Custom CSS: Mengunci Kontras Teks Gelap di Atas Background & Kartu Terang
 st.markdown("""
 <style>
-    /* Background utama tidak lagi polos/monokrom */
-    .stApp {
-        background: linear-gradient(125deg, #e0e7ff 0%, #f0f9ff 35%, #ecfdf5 70%, #fef3c7 100%);
-        background-attachment: fixed;
+    /* Paksa skema warna terang agar widget bawaan Streamlit (dropdown, input) selaras */
+    :root {
+        color-scheme: light;
     }
 
-    /* Hilangkan background putih solid bawaan header atas */
+    /* Background utama gradasi lembut */
+    .stApp {
+        background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 45%, #e0f2fe 100%);
+        background-attachment: fixed;
+        color: #0f172a !important;
+    }
+
     header[data-testid="stHeader"] {
         background: transparent;
     }
 
-    /* Banner Hero dengan gradasi cerah */
+    /* Kunci semua teks umum, heading, dan label agar gelap pekat & kontras */
+    .stApp h1, .stApp h2, .stApp h3, .stApp h4,
+    .stApp p, .stApp span, .stApp label,
+    div[data-testid="stMarkdownContainer"] p,
+    div[data-testid="stMarkdownContainer"] li,
+    div[data-testid="stWidgetLabel"] p {
+        color: #0f172a !important;
+    }
+
+    /* Banner Hero (teks di dalamnya tetap putih karena background biru tua) */
     .hero-banner {
-        background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 50%, #0d9488 100%);
-        padding: 2.2rem 2.5rem;
+        background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
+        padding: 2rem 2.5rem;
         border-radius: 20px;
-        color: white;
         margin-bottom: 1.5rem;
-        box-shadow: 0 12px 30px rgba(29, 78, 216, 0.22);
-        border: 1px solid rgba(255, 255, 255, 0.25);
+        box-shadow: 0 12px 28px rgba(30, 58, 138, 0.25);
     }
     .hero-banner h1 {
+        color: #ffffff !important;
         margin: 0;
-        font-size: 2.4rem;
+        font-size: 2.3rem;
         font-weight: 800;
-        letter-spacing: -0.5px;
     }
     .hero-banner p {
-        margin: 0.5rem 0 0 0;
-        font-size: 1.08rem;
-        color: #e0f2fe;
+        color: #dbeafe !important;
+        margin: 0.4rem 0 0 0;
+        font-size: 1.05rem;
     }
 
-    /* Kartu Metrik Glassmorphism */
+    /* Kartu Metrik */
     div[data-testid="stMetric"] {
-        background: rgba(255, 255, 255, 0.78);
-        backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.9);
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid #bfdbfe;
         padding: 1rem 1.2rem;
         border-radius: 16px;
-        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+    }
+    div[data-testid="stMetricLabel"] p {
+        color: #475569 !important;
+        font-weight: 600 !important;
+    }
+    div[data-testid="stMetricValue"] div {
+        color: #1e3a8a !important;
+        font-weight: 800 !important;
     }
 
-    /* Kontainer Form & Hasil dengan efek kaca (Glass Card) */
+    /* Kontainer Form & Hasil (Kartu Putih Solid Sedikit Transparan) */
     div[data-testid="stVerticalBlockBorderWrapper"] {
-        background: rgba(255, 255, 255, 0.82);
-        backdrop-filter: blur(14px);
+        background: rgba(255, 255, 255, 0.94);
         border-radius: 18px !important;
-        border: 1px solid rgba(255, 255, 255, 0.95) !important;
-        box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
-        padding: 0.5rem;
+        border: 1px solid #bfdbfe !important;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+        padding: 0.6rem;
     }
 
-    /* Kartu Hasil Prediksi Dinamis */
+    /* Input box & Selectbox agar terang dengan teks gelap */
+    div[data-baseweb="select"] > div,
+    div[data-baseweb="input"] > div {
+        background-color: #f8fafc !important;
+        color: #0f172a !important;
+        border-color: #93c5fd !important;
+    }
+    input {
+        color: #0f172a !important;
+        -webkit-text-fill-color: #0f172a !important;
+    }
+
+    /* Kartu Hasil Prediksi (teks putih di atas gradasi gelap-cerah) */
     .result-card {
         padding: 1.6rem;
         border-radius: 16px;
-        color: white;
         margin-bottom: 1.2rem;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
     }
     .result-badge {
         display: inline-block;
         background: rgba(255, 255, 255, 0.22);
-        padding: 0.25rem 0.75rem;
+        color: #ffffff !important;
+        padding: 0.25rem 0.8rem;
         border-radius: 999px;
         font-size: 0.8rem;
-        font-weight: 600;
+        font-weight: 700;
         letter-spacing: 0.5px;
-        margin-bottom: 0.6rem;
+        margin-bottom: 0.5rem;
     }
     .result-bank-name {
+        color: #ffffff !important;
         font-size: 2.1rem;
         font-weight: 800;
         margin: 0.2rem 0;
     }
+    .result-desc {
+        color: #f8fafc !important;
+        margin: 0.4rem 0 0 0;
+        font-size: 0.98rem;
+        line-height: 1.5;
+    }
 
     /* Styling Tabs */
     .stTabs [data-baseweb="tab-list"] {
-        background: rgba(255, 255, 255, 0.65);
+        background: rgba(255, 255, 255, 0.85);
         padding: 0.4rem;
         border-radius: 14px;
-        gap: 0.5rem;
+        border: 1px solid #bfdbfe;
     }
-    .stTabs [data-baseweb="tab"] {
-        border-radius: 10px;
-        padding: 0.5rem 1.2rem;
+    .stTabs [data-baseweb="tab"] p {
+        color: #1e3a8a !important;
         font-weight: 600;
+    }
+
+    /* Tombol Utama */
+    button[kind="primary"] {
+        background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%) !important;
+        border: none !important;
+        border-radius: 12px !important;
+        padding: 0.6rem 1rem !important;
+    }
+    button[kind="primary"] p {
+        color: #ffffff !important;
+        font-weight: 700 !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -147,26 +195,25 @@ def load_and_train():
 
 model, df, akurasi = load_and_train()
 
-# Tema warna kartu hasil sesuai kategori bank yang diprediksi
 TEMA_BANK = {
     "Bank Digital": {
         "ikon": "📱",
-        "gradasi": "linear-gradient(135deg, #059669 0%, #10b981 100%)",
+        "gradasi": "linear-gradient(135deg, #047857 0%, #10b981 100%)",
         "deskripsi": "Cocok untuk transaksi harian serba cepat, bebas biaya admin bulanan, dan integrasi QRIS/e-wallet tinggi (contoh: SeaBank, Bank Jago, Blu)."
     },
     "BCA": {
         "ikon": "🔵",
-        "gradasi": "linear-gradient(135deg, #1e40af 0%, #3b82f6 100%)",
+        "gradasi": "linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)",
         "deskripsi": "Unggul dalam kemudahan transaksi online, ekosistem QRIS & mobile banking yang stabil, serta jaringan ATM luas."
     },
     "BRI": {
         "ikon": "🏦",
-        "gradasi": "linear-gradient(135deg, #0369a1 0%, #0ea5e9 100%)",
+        "gradasi": "linear-gradient(135deg, #0369a1 0%, #0284c7 100%)",
         "deskripsi": "Ideal untuk tabungan pendidikan dengan jaringan ATM/agen hingga ke daerah dan kebutuhan transaksi tunai yang tinggi."
     },
     "BNI/Mandiri": {
         "ikon": "🟠",
-        "gradasi": "linear-gradient(135deg, #d97706 0%, #f59e0b 100%)",
+        "gradasi": "linear-gradient(135deg, #b45309 0%, #d97706 100%)",
         "deskripsi": "Banyak digunakan untuk rekening kemitraan kampus, pencairan beasiswa, dan pembayaran UKT mahasiswa."
     }
 }
@@ -201,7 +248,7 @@ with tab1:
                 "💰 Uang Saku Bulanan (Rp)",
                 min_value=300000, max_value=15000000, value=1500000, step=100000
             )
-            st.caption(f"Nominal: **Rp {uang_saku:,.0f} / bulan**")
+            st.caption(f"Nominal terbaca: **Rp {uang_saku:,.0f} / bulan**")
 
             qris = st.slider(
                 "📲 Frekuensi Bayar Pakai QRIS (per Minggu)",
@@ -253,17 +300,16 @@ with tab1:
 
             tema = TEMA_BANK.get(hasil, {
                 "ikon": "🏦",
-                "gradasi": "linear-gradient(135deg, #2563eb 0%, #3b82f6 100%)",
+                "gradasi": "linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)",
                 "deskripsi": ""
             })
             skor_tertinggi = max(probabilitas) * 100
 
-            # Kartu Hasil Berwarna Dinamis sesuai Bank
             st.markdown(f"""
             <div class="result-card" style="background: {tema['gradasi']};">
                 <div class="result-badge">REKOMENDASI UTAMA • KECOCOKAN {skor_tertinggi:.1f}%</div>
                 <div class="result-bank-name">{tema['ikon']} {hasil}</div>
-                <p style="margin: 0.4rem 0 0 0; opacity: 0.95; font-size: 0.98rem;">{tema['deskripsi']}</p>
+                <p class="result-desc">{tema['deskripsi']}</p>
             </div>
             """, unsafe_allow_html=True)
 
@@ -295,11 +341,11 @@ with tab2:
         c1, c2 = st.columns(2)
         with c1:
             st.write("**Jumlah Mahasiswa per Kategori Bank**")
-            st.bar_chart(df['Bank_Utama'].value_counts(), color="#2563eb")
+            st.bar_chart(df['Bank_Utama'].value_counts(), color="#1d4ed8")
         with c2:
             st.write("**Rata-Rata Uang Saku per Kategori Bank (Rp)**")
             rata_saku = df.groupby('Bank_Utama')['Uang_Saku_Bulanan'].mean()
-            st.bar_chart(rata_saku, color="#0d9488")
+            st.bar_chart(rata_saku, color="#0284c7")
 
         st.write("**Pratinjau Dataset (`dataset_bank_mahasiswa.csv`)**")
         st.dataframe(df, use_container_width=True, height=300)
